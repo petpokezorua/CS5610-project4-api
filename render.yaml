@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hoangho-arcade-api-p4
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TICKET_SECRET
+        generateValue: true
+      # Render allows one free Postgres per workspace, so this reuses the Project 3 database:
+      # paste its Internal Database URL. The schema is a superset (it only adds the mind_* tables).
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://hoangho-arcade-p4.onrender.com
+      - key: RECONNECT_GRACE_MS
+        value: "30000"

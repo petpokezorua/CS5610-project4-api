@@ -1,0 +1,31 @@
+{
+  "name": "hoangho-arcade-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings src/index.ts",
+    "dev": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings --watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings test/api.test.ts && node --experimental-strip-types --no-warnings test/mind.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@hono/node-server": "^2.1.13",
+    "@peterho0101/arcade-core": "^3.0.0",
+    "bcrypt": "^6.0.0",
+    "hono": "^5.0.3",
+    "pg": "^8.23.1",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3"
+  }
+}
